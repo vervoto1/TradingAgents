@@ -46,12 +46,18 @@ class TradingAgentsClient:
         date: str,
         analysts: Optional[List[str]] = None,
         depth: int = 1,
+        context: str = "",
     ) -> AnalysisResult:
-        """Run a full analysis and return a structured result."""
+        """Run a full analysis and return a structured result.
+
+        Args:
+            context: Optional external research context (news briefs, events)
+                     injected into the initial agent state so all analysts see it.
+        """
         self._ensure_graph(analysts, depth)
 
         start = time.time()
-        state, decision = self._graph.propagate(ticker.strip().upper(), date)
+        state, decision = self._graph.propagate(ticker.strip().upper(), date, context=context)
         elapsed = time.time() - start
 
         return _state_to_result(

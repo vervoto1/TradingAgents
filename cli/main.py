@@ -1281,6 +1281,7 @@ def run(
     output_dir: str = typer.Option(None, "--output", "-o", help="Output directory (default: reports/<ticker>_<timestamp>)"),
     language: str = typer.Option("English", help="Output language for reports"),
     json_output: bool = typer.Option(False, "--json", help="Output result as JSON to stdout (suppresses other output)"),
+    context: str = typer.Option("", "--context", "-c", help="External research context injected into agent initial state"),
 ):
     """Non-interactive analysis for automation and scripting."""
     import re
@@ -1331,7 +1332,7 @@ def run(
     )
 
     start_time = time.time()
-    final_state, decision = ta.propagate(ticker, date)
+    final_state, decision = ta.propagate(ticker, date, context=context)
     elapsed = time.time() - start_time
 
     # JSON output mode — print structured result to stdout and exit

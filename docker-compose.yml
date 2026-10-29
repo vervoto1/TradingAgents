@@ -8,13 +8,15 @@ services:
       # With host networking, vLLM is on localhost just like running natively
       - DEEP_THINK_URL=http://localhost:8001/v1
       - QUICK_THINK_URL=http://localhost:8001/v1
+      # Keep using the persistent cache volume mounted below
+      - TRADINGAGENTS_CACHE_DIR=/app/tradingagents/dataflows/data_cache
     volumes:
       # Persist reports on the host
       - ./reports:/app/reports
       # Persist data cache between runs
       - tradingagents-cache:/app/tradingagents/dataflows/data_cache
       # Persist memory log and logs
-      - tradingagents-data:/root/.tradingagents
+      - tradingagents-data:/home/appuser/.tradingagents
     # Use host network — same networking as running natively
     # Avoids Docker NAT issues with yfinance/Yahoo connections
     network_mode: host
