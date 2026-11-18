@@ -1,8 +1,10 @@
 FROM python:3.12-slim
 
-# System deps for building native extensions
+# System deps for building native extensions; also pull the zlib security fix
+# (CVE-2026-85091) that the slim base image lags on
 RUN apt-get update && \
     apt-get install -y --no-install-recommends gcc g++ && \
+    apt-get install -y --no-install-recommends --only-upgrade zlib1g && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
