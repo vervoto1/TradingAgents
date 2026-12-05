@@ -16,11 +16,26 @@ class Propagator:
         self.max_recur_limit = max_recur_limit
 
     def create_initial_state(
-        self, company_name: str, trade_date: str, past_context: str = ""
+        self, company_name: str, trade_date: str, past_context: str = "", context: str = "",
     ) -> Dict[str, Any]:
-        """Create the initial state for the agent graph."""
+        """Create the initial state for the agent graph.
+
+        Args:
+            company_name: Ticker symbol to analyze.
+            trade_date: Date string for the analysis.
+            past_context: Memory-log context for the portfolio manager.
+            context: Optional external context (e.g. news briefs, events)
+                     prepended to the initial message so all agents see it.
+        """
+        initial_msg = company_name
+        if context:
+            initial_msg = (
+                f"EXTERNAL RESEARCH CONTEXT (from our news/event pipeline):\n"
+                f"{context}\n\n"
+                f"TICKER TO ANALYZE: {company_name}"
+            )
         return {
-            "messages": [("human", company_name)],
+            "messages": [("human", initial_msg)],
             "company_of_interest": company_name,
             "trade_date": str(trade_date),
             "past_context": past_context,
