@@ -8,6 +8,11 @@ services:
       # With host networking, vLLM is on localhost just like running natively
       - DEEP_THINK_URL=http://localhost:8001/v1
       - QUICK_THINK_URL=http://localhost:8001/v1
+      # Model served on :8001 in both hermes and finance mode (DIP data-processor
+      # vllm-hermes / vllm-finance, Qwen4-35B-A3B-FP8 since 2026-12-05). The
+      # baked-in default (cyankiwi/Qwen3.5-27B-AWQ-BF16-INT4) no longer exists.
+      - TRADINGAGENTS_DEEP_THINK_LLM=Qwen/Qwen4-35B-A3B-FP8
+      - TRADINGAGENTS_QUICK_THINK_LLM=Qwen/Qwen4-35B-A3B-FP8
       # Keep using the persistent cache volume mounted below
       - TRADINGAGENTS_CACHE_DIR=/app/tradingagents/dataflows/data_cache
     volumes:
